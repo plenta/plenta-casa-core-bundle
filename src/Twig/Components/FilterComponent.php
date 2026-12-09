@@ -12,9 +12,9 @@ declare(strict_types=1);
 namespace Plenta\CasaCoreBundle\Twig\Components;
 
 use Contao\ContentModel;
-use Contao\PageModel;
 use Contao\CoreBundle\Controller\AbstractController;
 use Contao\CoreBundle\Routing\ContentUrlGenerator;
+use Contao\PageModel;
 use Plenta\CasaCoreBundle\Events\FilterFormBeforeRenderEvent;
 use Plenta\CasaCoreBundle\Form\FilterType;
 use Symfony\Component\Form\FormInterface;
