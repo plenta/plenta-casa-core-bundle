@@ -26,7 +26,7 @@
     <dl>
         {% for area in casa_variables.area(object) %}
             {% set value = attribute(object, area) %}
-            {% if value|default and value != '0.00' %}
+            {% if (value|default and value != '0.00') or (area == 'floor' and value == '0') %}
                 <div class="area area-{{ area }}">
                     {% if area == 'shopWindowFront' %}
                         <dt class="title">{{ 'tl_pcasa_object.shopWindowFront_frontend.0'|trans([], 'contao_tl_pcasa_object') }}</dt>
