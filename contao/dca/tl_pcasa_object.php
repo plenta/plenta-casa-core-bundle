@@ -224,7 +224,6 @@ $GLOBALS['TL_DCA']['tl_pcasa_object'] = [
             'sql' => "varchar(255) NOT NULL default ''",
         ],
         'robots' => [
-            'search' => true,
             'inputType' => 'select',
             'options' => ['index,follow', 'index,nofollow', 'noindex,follow', 'noindex,nofollow'],
             'eval' => ['tl_class' => 'w50', 'includeBlankOption' => true],
@@ -932,6 +931,7 @@ $GLOBALS['TL_DCA']['tl_pcasa_object'] = [
             'sql' => "varchar(32) NOT NULL default ''",
         ],
         'objectNo' => [
+            'search' => true,
             'inputType' => 'text',
             'eval' => ['tl_class' => 'w50'],
             'sql' => "varchar(255) NOT NULL default ''",
