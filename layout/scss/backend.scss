@@ -140,6 +140,45 @@ a.title {
             border-bottom: none;
             width: 120px;
         }
+    }
+
+    .plenta-casa-gallery-trigger {
+        position: relative;
+        display: block;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        background: none;
+        cursor: zoom-in;
+        line-height: 0;
+
+        figure {
+            margin: 0;
+        }
+
+        img {
+            transition: opacity .15s ease;
+        }
+
+        &:hover img,
+        &:focus-visible img {
+            opacity: .85;
+        }
+    }
+
+    .plenta-casa-gallery-count {
+        position: absolute;
+        right: 4px;
+        bottom: 4px;
+        padding: 3px 6px;
+        border-radius: var(--pcasa-border-radius-s);
+        background-color: rgba(0, 0, 0, .65);
+        color: #fff;
+        font-size: .75rem;
+        line-height: 1;
+    }
+
+    tbody {
 
         tr:last-child {
             th,
@@ -273,6 +312,116 @@ a.title {
     .be_plentacasa_config {
         > div {
             grid-column-end: span 6;
+        }
+    }
+}
+
+dialog.plenta-casa-gallery {
+    width: min(1100px, calc(100vw - 40px));
+    max-height: calc(100vh - 40px);
+    padding: 0;
+    border: var(--pcasa-border-width) var(--pcasa-border-style) var(--pcasa-border-color);
+    border-radius: var(--pcasa-border-radius);
+    background-color: var(--content-bg);
+    color: var(--text);
+    overflow: hidden;
+
+    &::backdrop {
+        background-color: rgba(0, 0, 0, .7);
+    }
+
+    .plenta-casa-gallery__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--pcasa-base-padding);
+        padding: 10px var(--pcasa-base-padding);
+        border-bottom: var(--pcasa-border-width) var(--pcasa-border-style) var(--pcasa-border-color);
+    }
+
+    .plenta-casa-gallery__title {
+        font-weight: bold;
+        line-height: 1.5;
+        padding-bottom: 2px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .plenta-casa-gallery__close {
+        padding: 0 6px;
+        border: 0;
+        background: none;
+        color: inherit;
+        font-size: 1.75rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .plenta-casa-gallery__stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+        background-color: #000;
+    }
+
+    .plenta-casa-gallery__image {
+        display: block;
+        max-width: 100%;
+        max-height: calc(100vh - 160px);
+        object-fit: contain;
+    }
+
+    .plenta-casa-gallery__nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 50%;
+        background-color: rgba(0, 0, 0, .5);
+        color: #fff;
+        line-height: 0;
+        cursor: pointer;
+
+        svg {
+            display: block;
+            width: 24px;
+            height: 24px;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background-color: rgba(0, 0, 0, .8);
+        }
+
+        &--prev {
+            left: 10px;
+        }
+
+        &--next {
+            right: 10px;
+        }
+    }
+
+    .plenta-casa-gallery__counter {
+        padding: 8px var(--pcasa-base-padding);
+        text-align: center;
+        color: var(--pcasa-color-gray);
+    }
+
+    &.plenta-casa-gallery--single {
+        .plenta-casa-gallery__nav,
+        .plenta-casa-gallery__counter {
+            display: none;
         }
     }
 }

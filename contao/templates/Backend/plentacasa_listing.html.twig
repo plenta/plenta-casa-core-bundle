@@ -11,7 +11,16 @@
                 {% set fig = figure(image, [100, 100, 'crop']) %}
 
                 {% if fig %}
-                    {% with {figure: fig} %}{{ block('figure_component') }}{% endwith %}
+                    {% if images|default([]) is not empty %}
+                        <button type="button" class="plenta-casa-gallery-trigger" data-images="{{ images|json_encode|e('html_attr') }}" data-title="{{ property.title|default('Kein Titel vergeben')|e('html_attr') }}" title="Bilder anzeigen ({{ images|length }})">
+                            {% with {figure: fig} %}{{ block('figure_component') }}{% endwith %}
+                            {% if images|length > 1 %}
+                                <span class="plenta-casa-gallery-count">{{ images|length }}</span>
+                            {% endif %}
+                        </button>
+                    {% else %}
+                        {% with {figure: fig} %}{{ block('figure_component') }}{% endwith %}
+                    {% endif %}
                 {% endif %}
             {% endif %}
         </td>
