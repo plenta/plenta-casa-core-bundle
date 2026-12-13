@@ -52,6 +52,7 @@ $GLOBALS['TL_DCA']['tl_pcasa_object'] = [
             'toggle' => [
                 'href' => 'act=toggle&amp;field=published',
                 'icon' => 'visible.svg',
+                'attributes' => 'data-plenta-casa-toggle data-turbo-action="replace"',
                 'primary' => true,
             ],
             'feature' => [

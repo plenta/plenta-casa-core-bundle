@@ -48,6 +48,7 @@ class TlPcasaObjectListener
     {
         $GLOBALS['TL_CSS']['plentacasacore_backend'] = $this->packages->getUrl('plentacasacore/backend.css', 'plentacasacore');
         $GLOBALS['TL_JAVASCRIPT']['plentacasacore_backend'] = $this->packages->getUrl('plentacasacore/backend_gallery.js', 'plentacasacore');
+        $GLOBALS['TL_JAVASCRIPT']['plentacasacore_backend_toggle'] = $this->packages->getUrl('plentacasacore/backend_toggle.js', 'plentacasacore');
     }
 
     /**
