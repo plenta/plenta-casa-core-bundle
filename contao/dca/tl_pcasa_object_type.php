@@ -20,6 +20,7 @@ $GLOBALS['TL_DCA']['tl_pcasa_object_type'] = [
             'keys' => [
                 'id' => 'primary',
                 'tstamp' => 'index',
+                'pid,sorting' => 'index',
             ],
         ],
     ],
