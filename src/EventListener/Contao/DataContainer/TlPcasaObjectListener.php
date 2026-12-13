@@ -13,6 +13,7 @@ namespace Plenta\CasaCoreBundle\EventListener\Contao\DataContainer;
 use Contao\ContentModel;
 use Contao\CoreBundle\DataContainer\DataContainerOperation;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
+use Contao\CoreBundle\Image\Studio\Studio;
 use Contao\CoreBundle\Routing\ContentUrlGenerator;
 use Contao\DataContainer;
 use Contao\DC_Table;
@@ -38,7 +39,15 @@ class TlPcasaObjectListener
         private readonly ContentUrlGenerator $contentUrlGenerator,
         private readonly RequestStack $requestStack,
         private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly Studio $studio,
     ) {
+    }
+
+    #[AsCallback(table: 'tl_pcasa_object', target: 'config.onload')]
+    public function addBackendAssets(): void
+    {
+        $GLOBALS['TL_CSS']['plentacasacore_backend'] = $this->packages->getUrl('plentacasacore/backend.css', 'plentacasacore');
+        $GLOBALS['TL_JAVASCRIPT']['plentacasacore_backend'] = $this->packages->getUrl('plentacasacore/backend_gallery.js', 'plentacasacore');
     }
 
     /**
@@ -50,11 +59,10 @@ class TlPcasaObjectListener
     {
         $property = $row;
 
-        $this->getImage($property);
-
         $labelData = [
             'property' => $property,
             'image' => $this->getImage($property),
+            'images' => $this->getGalleryImages($property),
             'price' => $this->getObjectPrice($property),
             'size' => $this->getObjectSize($property),
         ];
@@ -218,6 +226,73 @@ class TlPcasaObjectListener
         }
 
         return null;
+    }
+
+    /**
+     * Collects all images of an object (cover, gallery, floor plans) for the backend gallery modal.
+     *
+     * @param array<string, mixed> $property
+     *
+     * @return list<array{src: string, alt: string}>
+     */
+    public function getGalleryImages(array $property): array
+    {
+        $uuids = [];
+
+        if (!empty($property['singleSRC'])) {
+            $uuids[] = $property['singleSRC'];
+        }
+
+        foreach (['multiSRC', 'floorPlansSRC'] as $field) {
+            foreach (StringUtil::deserialize($property[$field] ?? null, true) as $uuid) {
+                $uuids[] = $uuid;
+            }
+        }
+
+        $uuids = array_values(array_unique(array_filter($uuids, \is_string(...))));
+
+        if ([] === $uuids) {
+            return [];
+        }
+
+        $files = FilesModel::findMultipleByUuids($uuids);
+
+        if (null === $files) {
+            return [];
+        }
+
+        // findMultipleByUuids() does not keep the given order
+        $filesByUuid = [];
+
+        foreach ($files as $file) {
+            $filesByUuid[$file->uuid] = $file;
+        }
+
+        $images = [];
+
+        foreach ($uuids as $uuid) {
+            if (!isset($filesByUuid[$uuid])) {
+                continue;
+            }
+
+            $figure = $this->studio
+                ->createFigureBuilder()
+                ->fromFilesModel($filesByUuid[$uuid])
+                ->setSize([1600, 1200, 'box'])
+                ->buildIfResourceExists()
+            ;
+
+            if (null === $figure) {
+                continue;
+            }
+
+            $images[] = [
+                'src' => $figure->getImage()->getImageSrc(),
+                'alt' => $figure->hasMetadata() ? (string) $figure->getMetadata()->getAlt() : '',
+            ];
+        }
+
+        return $images;
     }
 
     /**
