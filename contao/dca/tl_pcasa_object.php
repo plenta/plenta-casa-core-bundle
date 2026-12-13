@@ -23,7 +23,10 @@ $GLOBALS['TL_DCA']['tl_pcasa_object'] = [
             'keys' => [
                 'id' => 'primary',
                 'tstamp' => 'index',
+                'alias' => 'index',
                 'published,featured,start,stop' => 'index',
+                'object_type,published,marketing_type,start,stop' => 'index',
+                'city,district' => 'index',
             ],
         ],
     ],
