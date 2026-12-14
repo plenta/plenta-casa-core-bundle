@@ -1,0 +1,37 @@
+{% extends '@Contao/backend/component/dialog/show_modal.stream.html.twig' %}
+
+{% trans_default_domain 'plenta_casa' %}
+
+{% set dialog_attributes = attrs().addClass('plenta-casa-gallery') %}
+
+{% block inner %}
+    {# The controller is not set on the dialog, because the core styles match its exact data-controller value #}
+    <div class="dialog_wrapper"
+         data-controller="plenta-casa--gallery"
+         data-action="keydown.left->plenta-casa--gallery#previous keydown.right->plenta-casa--gallery#next"
+         tabindex="-1"
+    >
+        <div class="plenta-casa-gallery__header">
+            <span class="plenta-casa-gallery__title">{{ object_title ?: 'CASA.gallery.untitled'|trans }}</span>
+            <button type="button" class="plenta-casa-gallery__close" data-action="contao--dialog#close" aria-label="{{ 'CASA.gallery.close'|trans }}" title="{{ 'CASA.gallery.close'|trans }}">&times;</button>
+        </div>
+        {% if figures is empty %}
+            <p class="plenta-casa-gallery__empty">{{ 'CASA.gallery.empty'|trans }}</p>
+        {% else %}
+            <div class="plenta-casa-gallery__stage">
+                {# Hidden lazy images are not requested until they are shown #}
+                {% for figure in figures %}
+                    {% set img = figure.image.img %}
+                    <img class="plenta-casa-gallery__image" src="{{ img.src }}"{% if img.width|default %} width="{{ img.width }}"{% endif %}{% if img.height|default %} height="{{ img.height }}"{% endif %} alt="{{ figure.hasMetadata ? figure.metadata.alt : '' }}" loading="lazy" data-plenta-casa--gallery-target="image"{% if not loop.first %} hidden{% endif %}>
+                {% endfor %}
+                {% if figures|length > 1 %}
+                    <button type="button" class="plenta-casa-gallery__nav plenta-casa-gallery__nav--prev" data-action="plenta-casa--gallery#previous" aria-label="{{ 'CASA.gallery.previous'|trans }}" title="{{ 'CASA.gallery.previous'|trans }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+                    <button type="button" class="plenta-casa-gallery__nav plenta-casa-gallery__nav--next" data-action="plenta-casa--gallery#next" aria-label="{{ 'CASA.gallery.next'|trans }}" title="{{ 'CASA.gallery.next'|trans }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+                {% endif %}
+            </div>
+            {% if figures|length > 1 %}
+                <div class="plenta-casa-gallery__counter"><span data-plenta-casa--gallery-target="current">1</span> / {{ figures|length }}</div>
+            {% endif %}
+        {% endif %}
+    </div>
+{% endblock %}
