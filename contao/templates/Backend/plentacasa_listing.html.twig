@@ -11,13 +11,13 @@
                 {% set fig = figure(image, [100, 100, 'crop']) %}
 
                 {% if fig %}
-                    {% if images|default([]) is not empty %}
-                        <button type="button" class="plenta-casa-gallery-trigger" data-images="{{ images|json_encode|e('html_attr') }}" data-title="{{ property.title|default('Kein Titel vergeben')|e('html_attr') }}" title="Bilder anzeigen ({{ images|length }})">
+                    {% if imageCount|default(0) > 0 %}
+                        <a href="{{ path('plenta_casa_object_gallery.stream', {id: property.id}) }}" class="plenta-casa-gallery-trigger" title="{{ 'CASA.gallery.show'|trans({'%images%': imageCount}, 'plenta_casa') }}" data-turbo-stream>
                             {% with {figure: fig} %}{{ block('figure_component') }}{% endwith %}
-                            {% if images|length > 1 %}
-                                <span class="plenta-casa-gallery-count">{{ images|length }}</span>
+                            {% if imageCount > 1 %}
+                                <span class="plenta-casa-gallery-count">{{ imageCount }}</span>
                             {% endif %}
-                        </button>
+                        </a>
                     {% else %}
                         {% with {figure: fig} %}{{ block('figure_component') }}{% endwith %}
                     {% endif %}

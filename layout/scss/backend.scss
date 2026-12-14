@@ -316,18 +316,16 @@ a.title {
     }
 }
 
+// Colors, border and backdrop are provided by the Contao dialog component
 dialog.plenta-casa-gallery {
     width: min(1100px, calc(100vw - 40px));
     max-height: calc(100vh - 40px);
-    padding: 0;
-    border: var(--pcasa-border-width) var(--pcasa-border-style) var(--pcasa-border-color);
-    border-radius: var(--pcasa-border-radius);
-    background-color: var(--content-bg);
-    color: var(--text);
     overflow: hidden;
 
-    &::backdrop {
-        background-color: rgba(0, 0, 0, .7);
+    .dialog_wrapper {
+        max-width: none;
+        overflow: hidden;
+        outline: none;
     }
 
     .plenta-casa-gallery__header {
@@ -370,8 +368,18 @@ dialog.plenta-casa-gallery {
     .plenta-casa-gallery__image {
         display: block;
         max-width: 100%;
+        width: auto;
+        height: auto;
         max-height: calc(100vh - 160px);
         object-fit: contain;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    .plenta-casa-gallery__empty {
+        padding: var(--pcasa-base-padding);
     }
 
     .plenta-casa-gallery__nav {
@@ -416,12 +424,5 @@ dialog.plenta-casa-gallery {
         padding: 8px var(--pcasa-base-padding);
         text-align: center;
         color: var(--pcasa-color-gray);
-    }
-
-    &.plenta-casa-gallery--single {
-        .plenta-casa-gallery__nav,
-        .plenta-casa-gallery__counter {
-            display: none;
-        }
     }
 }
