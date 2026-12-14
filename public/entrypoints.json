@@ -7,7 +7,7 @@
     },
     "backend_gallery": {
       "js": [
-        "/bundles/plentacasacore/backend_gallery.13c8d4eb.js"
+        "/bundles/plentacasacore/backend_gallery.928616cf.js"
       ]
     },
     "backend_toggle": {
@@ -17,7 +17,7 @@
     },
     "backend": {
       "css": [
-        "/bundles/plentacasacore/backend.e90bb5a7.css"
+        "/bundles/plentacasacore/backend.c1b52200.css"
       ]
     },
     "theme": {
