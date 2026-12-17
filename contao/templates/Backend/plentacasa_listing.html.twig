@@ -26,7 +26,7 @@
             {% endif %}
         </td>
         <td>
-            <span class="title">{{ property.title|default('Kein Titel vergeben') }}</span>
+            <span class="title">{{ property.title|default('CASA.backend.listing.no_title'|trans({}, 'plenta_casa')) }}</span>
         </td>
     </tr>
     {% set street = [property.street, property.housenumber]|filter(v => v)|join(' ') %}

@@ -31,3 +31,6 @@ CASA:
         max: bis
         areaRange: Fläche (m²)
         reset: Filter zurücksetzen
+    backend:
+        listing:
+            no_title: Kein Titel vergeben
