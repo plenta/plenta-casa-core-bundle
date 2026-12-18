@@ -7,6 +7,8 @@ Encore
 
     .addEntry('app', './layout/js/app.js')
     .addStyleEntry('backend', './layout/scss/backend.scss')
+    .addEntry('backend_gallery', './layout/js/backend-gallery.js')
+    .addEntry('backend_toggle', './layout/js/backend-toggle.js')
     .addStyleEntry('theme', './layout/scss/theme.scss')
 
     //.splitEntryChunks()

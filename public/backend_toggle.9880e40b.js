@@ -1,0 +1,1 @@
+window.plentaCasaToggleInitialized||(window.plentaCasaToggleInitialized=!0,document.addEventListener("click",function(a){var e,l;null===(e=(l=a.target).closest)||void 0===e||null===(e=e.call(l,"a[data-plenta-casa-toggle]"))||void 0===e||e.removeAttribute("onclick")},!0));

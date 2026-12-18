@@ -2,17 +2,27 @@
   "entrypoints": {
     "app": {
       "js": [
-        "/bundles/plentacasacore/app.js"
+        "/bundles/plentacasacore/app.430af9d8.js"
+      ]
+    },
+    "backend_gallery": {
+      "js": [
+        "/bundles/plentacasacore/backend_gallery.928616cf.js"
+      ]
+    },
+    "backend_toggle": {
+      "js": [
+        "/bundles/plentacasacore/backend_toggle.9880e40b.js"
       ]
     },
     "backend": {
       "css": [
-        "/bundles/plentacasacore/backend.css"
+        "/bundles/plentacasacore/backend.c1b52200.css"
       ]
     },
     "theme": {
       "css": [
-        "/bundles/plentacasacore/theme.css"
+        "/bundles/plentacasacore/theme.e2f83435.css"
       ]
     }
   }

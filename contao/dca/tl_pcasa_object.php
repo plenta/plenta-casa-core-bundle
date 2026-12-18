@@ -23,7 +23,10 @@ $GLOBALS['TL_DCA']['tl_pcasa_object'] = [
             'keys' => [
                 'id' => 'primary',
                 'tstamp' => 'index',
+                'alias' => 'index',
                 'published,featured,start,stop' => 'index',
+                'object_type,published,marketing_type,start,stop' => 'index',
+                'city,district' => 'index',
             ],
         ],
     ],
@@ -49,6 +52,7 @@ $GLOBALS['TL_DCA']['tl_pcasa_object'] = [
             'toggle' => [
                 'href' => 'act=toggle&amp;field=published',
                 'icon' => 'visible.svg',
+                'attributes' => 'data-plenta-casa-toggle data-turbo-action="replace"',
                 'primary' => true,
             ],
             'feature' => [
@@ -794,7 +798,7 @@ $GLOBALS['TL_DCA']['tl_pcasa_object'] = [
         'energyEfficiencyClass' => [
             'inputType' => 'select',
             'options' => ['A+', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
-            'eval' => ['tl_class' => 'w50'],
+            'eval' => ['tl_class' => 'w50', 'includeBlankOption' => true],
             'sql' => "varchar(4) NOT NULL default ''",
         ],
         'energyRating' => [

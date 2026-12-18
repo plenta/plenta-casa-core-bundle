@@ -2,28 +2,47 @@
 
 {% set marketing_type = ('PLENTA.CASA.marketing_types.' ~ property.marketing_type)|trans({}, 'contao_default') %}
 {% set object_type = property.object_type|casaObjectTypeName %}
+{% set rowCount = property.objectNo is not empty ? 4 : 3 %}
 
 <table class="plenta_casa_property_listing">
     <tbody>
     <tr>
-        <td class="image" rowspan="4">
+        <td class="image" rowspan="{{ rowCount }}">
             {% if image %}
                 {% set fig = figure(image, [100, 100, 'crop']) %}
 
                 {% if fig %}
-                    {% with {figure: fig} %}{{ block('figure_component') }}{% endwith %}
+                    {% if imageCount|default(0) > 0 %}
+                        <a href="{{ path('plenta_casa_object_gallery.stream', {id: property.id}) }}" class="plenta-casa-gallery-trigger" title="{{ 'CASA.gallery.show'|trans({'%images%': imageCount}, 'plenta_casa') }}" data-turbo-stream>
+                            {% with {figure: fig} %}{{ block('figure_component') }}{% endwith %}
+                            {% if imageCount > 1 %}
+                                <span class="plenta-casa-gallery-count">{{ imageCount }}</span>
+                            {% endif %}
+                        </a>
+                    {% else %}
+                        {% with {figure: fig} %}{{ block('figure_component') }}{% endwith %}
+                    {% endif %}
                 {% endif %}
             {% endif %}
         </td>
         <td>
-            <span class="title">{{ property.title|default('Kein Titel vergeben') }}</span>
+            <span class="title">{{ property.title|default('CASA.backend.listing.no_title'|trans({}, 'plenta_casa')) }}</span>
         </td>
     </tr>
+    {% set street = [property.street, property.housenumber]|filter(v => v)|join(' ') %}
+    {% set city = [property.postal, property.city]|filter(v => v)|join(' ') %}
     <tr>
         <td>
-            <span class="address">{{ property.street }} {{ property.housenumber }}, {{ property.postal }} {{ property.city }}</span>
+            <span class="address">{{ [street, city]|filter(v => v)|join(', ') }}</span>
         </td>
     </tr>
+    {% if property.objectNo is not empty %}
+    <tr>
+        <td>
+            <span class="object">{{ 'tl_pcasa_object.objectNo.0'|trans({}, 'contao_tl_pcasa_object') }}: {{ property.objectNo }}</span>
+        </td>
+    </tr>
+    {% endif %}
     <tr>
         <td>
             <span class="badge marketing-type" title="Vermarktungsart: {{ marketing_type }}">{{ marketing_type }}</span>

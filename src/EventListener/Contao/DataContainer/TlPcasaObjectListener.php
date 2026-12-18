@@ -20,6 +20,7 @@ use Contao\FilesModel;
 use Contao\StringUtil;
 use Plenta\CasaCoreBundle\Events\ObjectLabelEvent;
 use Plenta\CasaCoreBundle\Helper\AliasGenerator;
+use Plenta\CasaCoreBundle\Helper\ObjectGalleryHelper;
 use Plenta\CasaCoreBundle\Model\ObjectModel;
 use Plenta\CasaCoreBundle\Model\ObjectTypeModel;
 use Symfony\Component\Asset\Packages;
@@ -38,7 +39,16 @@ class TlPcasaObjectListener
         private readonly ContentUrlGenerator $contentUrlGenerator,
         private readonly RequestStack $requestStack,
         private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly ObjectGalleryHelper $galleryHelper,
     ) {
+    }
+
+    #[AsCallback(table: 'tl_pcasa_object', target: 'config.onload')]
+    public function addBackendAssets(): void
+    {
+        $GLOBALS['TL_CSS']['plentacasacore_backend'] = $this->packages->getUrl('plentacasacore/backend.css', 'plentacasacore');
+        $GLOBALS['TL_JAVASCRIPT']['plentacasacore_backend'] = $this->packages->getUrl('plentacasacore/backend_gallery.js', 'plentacasacore');
+        $GLOBALS['TL_JAVASCRIPT']['plentacasacore_backend_toggle'] = $this->packages->getUrl('plentacasacore/backend_toggle.js', 'plentacasacore');
     }
 
     /**
@@ -50,11 +60,10 @@ class TlPcasaObjectListener
     {
         $property = $row;
 
-        $this->getImage($property);
-
         $labelData = [
             'property' => $property,
             'image' => $this->getImage($property),
+            'imageCount' => \count($this->galleryHelper->getUuids($property)),
             'price' => $this->getObjectPrice($property),
             'size' => $this->getObjectSize($property),
         ];

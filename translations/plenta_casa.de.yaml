@@ -1,4 +1,11 @@
 CASA:
+    gallery:
+        show: 'Bilder anzeigen (%images%)'
+        empty: 'Es sind keine Bilder vorhanden.'
+        previous: 'Vorheriges Bild'
+        next: 'Nächstes Bild'
+        close: 'Schließen'
+        untitled: 'Kein Titel vergeben'
     address: Adresse
     country: Land
     area: Fläche
@@ -24,3 +31,6 @@ CASA:
         max: bis
         areaRange: Fläche (m²)
         reset: Filter zurücksetzen
+    backend:
+        listing:
+            no_title: Kein Titel vergeben
