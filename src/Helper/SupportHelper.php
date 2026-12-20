@@ -9,7 +9,7 @@ declare(strict_types=1);
  * @license       commercial
  */
 
-namespace Plenta\CasaCoreBundle\Controller\Contao\Backend;
+namespace Plenta\CasaCoreBundle\Helper;
 
 use Contao\BackendModule;
 use Contao\CoreBundle\Exception\RedirectResponseException;
@@ -18,7 +18,7 @@ use Contao\CoreBundle\Exception\RedirectResponseException;
  * Redirects direct calls of ?do=plentacasa_support to the Plenta contact page.
  * The menu item itself links there directly (see BackendMenuListener).
  */
-class SupportModule extends BackendModule
+class SupportHelper extends BackendModule
 {
     public const SUPPORT_URL = 'https://plenta.io/kontakt';
 
