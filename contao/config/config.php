@@ -10,7 +10,6 @@ declare(strict_types=1);
  */
 
 use Contao\ArrayUtil;
-use Plenta\CasaCoreBundle\Helper\SupportHelper;
 use Plenta\CasaCoreBundle\Model\ObjectModel;
 use Plenta\CasaCoreBundle\Model\ObjectTypeModel;
 
@@ -31,7 +30,7 @@ ArrayUtil::arrayInsert($GLOBALS['BE_MOD'], 0, [
             'tables' => [],
         ],
         'plentacasa_support' => [
-            'callback' => SupportHelper::class,
+            'tables' => [],
         ],
     ],
 ]);
