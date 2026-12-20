@@ -19,7 +19,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('%contao.backend.route_prefix%/plentacasa_support', name: self::class, defaults: ['_scope' => 'backend'])]
 class SupportController extends AbstractController
 {
-    public const SUPPORT_URL = 'https://plenta.io/kontakt';
+    public const SUPPORT_URL = 'https://plentacasa.com/kontakt';
 
     public function __invoke(): RedirectResponse
     {
