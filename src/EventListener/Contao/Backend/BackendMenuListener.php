@@ -15,6 +15,7 @@ use Contao\CoreBundle\Event\ContaoCoreEvents;
 use Contao\CoreBundle\Event\MenuEvent;
 use Plenta\CasaCoreBundle\Controller\Contao\Backend\AddonsController;
 use Plenta\CasaCoreBundle\Controller\Contao\Backend\ConfigController;
+use Plenta\CasaCoreBundle\Controller\Contao\Backend\SupportModule;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -60,5 +61,19 @@ class BackendMenuListener
         ;
 
         $contentNode->addChild($node);
+
+        // Only present if the user has access to the module
+        if (null !== $contentNode->getChild('plentacasa_support')) {
+            $node = $factory
+                ->createItem('plentacasa_support', ['uri' => SupportModule::SUPPORT_URL])
+                ->setLabel($this->translator->trans('MOD.plentacasa_support.0', [], 'contao_modules'))
+                ->setLinkAttribute('title', $this->translator->trans('MOD.plentacasa_support.1', [], 'contao_modules'))
+                ->setLinkAttribute('class', 'plentacasa_support')
+                ->setLinkAttribute('target', '_blank')
+                ->setLinkAttribute('rel', 'noopener')
+            ;
+
+            $contentNode->addChild($node);
+        }
     }
 }

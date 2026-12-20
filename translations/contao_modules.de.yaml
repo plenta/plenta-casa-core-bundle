@@ -13,7 +13,7 @@ MOD:
         1: Konfiguration
     plentacasa_support:
         0: Support
-        1: Support
+        1: Plenta-Support kontaktieren (öffnet plenta.io in einem neuen Tab)
     plentacasa_tl_pcasa_quarter:
         0: Quartiere
         1: Legen Sie hier Quartiere fest.
